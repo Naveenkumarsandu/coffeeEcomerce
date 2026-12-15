@@ -1,1 +1,80 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  
+  --color-cream-50: #fefcf8;
+  --color-cream-100: #fdf8ef;
+  --color-cream-200: #f9edda;
+  --color-cream-300: #f3ddb8;
+  --color-cream-400: #e8c48a;
+  --color-cream-500: #d4a85c;
+  --color-warm-50: #faf6f1;
+  --color-warm-100: #f0e6d8;
+  --color-warm-200: #e0ccb0;
+  --color-warm-300: #c9a87a;
+  --color-warm-400: #b08a52;
+  --color-warm-500: #8b6914;
+  --color-warm-600: #6b4f0e;
+  --color-warm-700: #4a3509;
+  --color-warm-800: #2d1f05;
+  --color-warm-900: #1a1203;
+  --color-espresso: #2c1810;
+  --color-mocha: #3d2517;
+  --color-copper: #b87333;
+  --color-amber: #d4a853;
+  --color-sage: #7a8b6f;
+  --color-terracotta: #c67b5c;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream-50);
+    color: var(--color-espresso);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-espresso text-cream-50 px-6 py-3 rounded-lg font-sans text-sm tracking-wide uppercase transition-all duration-300 hover:bg-mocha hover:shadow-lg active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-espresso text-espresso px-6 py-3 rounded-lg font-sans text-sm tracking-wide uppercase transition-all duration-300 hover:bg-espresso hover:text-cream-50 active:scale-95;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-warm-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm-400);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  scroll-behavior: smooth;
+}
